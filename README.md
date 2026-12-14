@@ -37,11 +37,11 @@ Si votre navigateur (Safari notamment) tronque ou refuse les favoris longs, util
 
 ## Format de référence généré
 
-`Auteur (Prénom Nom), « Titre », Source (revue, journal ou site), vol., n°, année, p. pages`
+Selon le type de page, en récupérant ce qui existe (une partie absente est simplement omise, sans jamais être une erreur) :
 
-Exemples :
+- Presse : `Romain Le Boeuf, "La paix", Le Monde, 26 avril 2019`
+- Revue : `Romain Le Boeuf, "La paix", Revue québécoise, vol. 1, n° 2, pp. 12-15`
+- Livre : `Romain Le Boeuf, Le traité de Paix, Pedone, 2018, 624 p.`
+- Page web : `Auteur, "Titre", Site, date ou année`
 
-- `Anne de Guigné, «Et si c'était la dette qui faisait grimper David Lisnard ?», Le Figaro, 2026.`
-- `Jean-Daniel Demarez, «Une étude sur tout», Revue des choses, vol. 12, n° 3, 2020, p. 45–67. https://doi.org/10.1234/abcd`
-
-La mise en forme fait au mieux avec les éléments disponibles : les parties absentes sont omises. Si le titre de la page commence par le nom de l'auteur (cas fréquent, ex. Le Figaro), ce préfixe est retiré pour éviter le dédoublement. La source est déduite des métadonnées, sinon du nom du site (`og:site_name`, sinon nom de domaine).
+La mise en forme fait au mieux avec les éléments disponibles. Si le titre de la page commence par le nom de l'auteur (cas fréquent, ex. Le Figaro), ce préfixe est retiré pour éviter le dédoublement. La source est déduite des métadonnées, sinon du nom du site (`og:site_name`, sinon nom de domaine). À défaut de tout, le favori produit toujours une référence minimale (titre et site au minimum) — l'absence de données n'est jamais signalée comme une erreur.
