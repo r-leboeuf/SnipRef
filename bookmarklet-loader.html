@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SnipRef — installation du favori (loader)</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f6f8;color:#1c1e21;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
+  .card{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.08);padding:40px;max-width:640px;margin:24px}
+  h1{font-size:22px;margin:0 0 8px}
+  p{line-height:1.5;color:#444}
+  .btn{display:inline-block;background:#2e7d32;color:#fff;font-weight:600;font-size:17px;padding:14px 26px;border-radius:10px;text-decoration:none;cursor:grab;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .btn:active{cursor:grabbing}
+  .hint{font-size:14px;color:#777}
+  code{background:#eef1f4;padding:2px 6px;border-radius:4px;font-size:12px;word-break:break-all;display:block;margin:12px 0;padding:10px}
+  .copy{background:#1976d2;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:14px;cursor:pointer}
+  .warn{background:#fff3e0;border-left:4px solid #ef6c00;padding:10px 14px;border-radius:6px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>SnipRef — favori « loader »</h1>
+  <p>Ce bouton tient en ~200 caractères : il convient aux navigateurs qui tronquent ou refusent les favoris longs (Safari, iCloud). Il charge le code depuis ce dépôt via jsDelivr à chaque clic (connexion requise).</p>
+  <p style="text-align:center;margin:28px 0">
+    <a class="btn" id="bl" draggable="true" href="javascript:(function(){document.body.appendChild(Object.assign(document.createElement('script'),{onerror:function(){alert('SnipRef:echec.de.chargement.(depot.public?)')},src:'https://cdn.jsdelivr.net/gh/r-leboeuf/SnipRef@main/snipref.js'}))})()">📚 SnipRef</a>
+  </p>
+  <p class="hint">Glissez ce bouton dans la <strong>barre des favoris</strong> de votre navigateur, puis cliquez dessus sur la page d'un article.</p>
+  <p class="hint">Si le glisser ne fonctionne pas : copiez l'adresse ci-dessous, puis créez un favori manuellement (Safari : Favoris → Ajouter un favori…, collez l'adresse dans le champ URL).</p>
+  <code id="url">javascript:(function(){document.body.appendChild(Object.assign(document.createElement('script'),{onerror:function(){alert('SnipRef:echec.de.chargement.(depot.public?)')},src:'https://cdn.jsdelivr.net/gh/r-leboeuf/SnipRef@main/snipref.js'}))})()</code>
+  <p><button class="copy" onclick="copyUrl()">Copier l'adresse du lien</button></p>
+  <div class="warn">⚠️ Le favori ne fonctionne que si ce dépôt GitHub est <strong>public</strong> : jsDelivr ne sert pas les dépôts privés.</div>
+</div>
+<script>
+function copyUrl(){
+  var t=document.getElementById('url').textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fallback)}else{fallback()}
+  function ok(){flash('Adresse copiée')}
+  function fallback(){var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();flash('Adresse copiée (fallback)')}
+}
+function flash(m){var b=document.querySelector('.copy');var o=b.textContent;b.textContent=m;setTimeout(function(){b.textContent=o},1500)}
+</script>
+</body>
+</html>
