@@ -36,6 +36,11 @@ Si votre navigateur (Safari notamment) tronque ou refuse les favoris longs, util
 
 ## Format de référence généré
 
-`Prénom Nom (Année). Titre. Revue, volume(numéro), pages. URL`
+`Auteur (Prénom Nom), « Titre », Source (revue, journal ou site), vol., n°, année, p. pages`
 
-La mise en forme fait au mieux avec les éléments disponibles : une référence sans revue se limite à `Prénom Nom (Année). Titre. URL`.
+Exemples :
+
+- `Anne de Guigné, «Et si c'était la dette qui faisait grimper David Lisnard ?», Le Figaro, 2026.`
+- `Jean-Daniel Demarez, «Une étude sur tout», Revue des choses, vol. 12, n° 3, 2020, p. 45–67. https://doi.org/10.1234/abcd`
+
+La mise en forme fait au mieux avec les éléments disponibles : les parties absentes sont omises. Si le titre de la page commence par le nom de l'auteur (cas fréquent, ex. Le Figaro), ce préfixe est retiré pour éviter le dédoublement. La source est déduite des métadonnées, sinon du nom du site (`og:site_name`, sinon nom de domaine).
