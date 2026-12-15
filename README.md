@@ -1,6 +1,6 @@
 # SnipRef
 
-Bookmarklet qui copie une référence bibliographique (format APA) dans le presse-papiers, depuis n'importe quelle page web.
+Bookmarklet qui copie une référence bibliographique dans le presse-papiers, depuis n'importe quelle page web (ou presque).
 
 ## Utilisation
 
