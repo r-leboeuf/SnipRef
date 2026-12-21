@@ -2,7 +2,7 @@
 // Usage : node tests/run.js [autre-snipref.js]     (requiert le paquet « playwright »)
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const code = fs.readFileSync(process.argv[2] || path.join(__dirname, '..', 'snipref.js'), 'utf8');
-const URL_TEST = 'https://ex.test/page';
+const URL_TEST = 'https://ex.test/page';     // adresse par défaut ; un cas peut fournir la sienne (url)
 const echap = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 (async () => {
@@ -15,8 +15,8 @@ const echap = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const cas = require('./cas.js');
   for (const c of cas) {
     const lignes = c.selLignes || (c.sel ? [c.sel] : null);
-    corps = '<!doctype html><body>' + (c.html || c.page || '') + (lignes ? '<div id="sel">' + lignes.map(l => `<p>${echap(l)}</p>`).join('') + '</div>' : '');
-    await page.goto(URL_TEST);
+    corps = '<!doctype html><title>' + (c.titre || '') + '</title><body>' + (c.html || c.page || '') + (lignes ? '<div id="sel">' + lignes.map(l => `<p>${echap(l)}</p>`).join('') + '</div>' : '');
+    await page.goto(c.url || URL_TEST);
     const obtenu = await page.evaluate(async ({ code, sel }) => {
       await navigator.clipboard.writeText('');
       if (sel) { const r = document.createRange(); r.selectNodeContents(document.getElementById('sel')); getSelection().removeAllRanges(); getSelection().addRange(r); }
