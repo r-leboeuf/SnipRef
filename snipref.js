@@ -183,22 +183,26 @@ function docRefs(rng){
   }
   return null;
 }
-/* Tableaux de documentsdedroitinternational.fr (wpDataTables) : la colonne « Citation », souvent masquée, fait foi ; sinon « Organe, Titre ». */
+/* Tableaux de documentsdedroitinternational.fr (wpDataTables) : la colonne « Citation », souvent masquée, fait foi ; sinon colonnes Revue, IDI ou « Organe, Titre ». */
 function tableauDDI(rng){
   var out=[],vus={},jq=window.jQuery;
-  var net=function(x){return x==null?'':E(new DOMParser().parseFromString(String(x),'text/html').body.textContent).replace(/(\d)\.$/,'$1')};
+  var net=function(x){return x==null?'':E(new DOMParser().parseFromString(String(x),'text/html').body.textContent).replace(/\.$/,function(z,i,x){return /(?:^|[\s.\u00A0])(?:p|vol|s|t|\u00E9d|etc)\.$/.test(x)?z:''})};
   [].slice.call(document.querySelectorAll('table.wpDataTable')).forEach(function(tb){
     var api=null,noms=[],col=function(re){for(var i=0;i<noms.length;i++)if(re.test(noms[i]))return i;return-1};
     try{
       if(jq&&jq.fn.dataTable&&jq.fn.dataTable.isDataTable(tb)){api=jq(tb).DataTable();api.columns().every(function(i){noms[i]=E(this.header().textContent)})}
     }catch(e){api=null}
     if(!api)noms=[].slice.call(tb.querySelectorAll('thead tr:first-child th')).map(function(h){return E(h.textContent)});
-    var ci=col(/^citation$/i),or=col(/^organe$/i),ti=col(/^titre$/i);
-    if(ci<0&&(or<0||ti<0))return;
+    var ci=col(/^citation$/i),or=col(/^organe$/i),ti=col(/^(?:titre|intitul\u00E9)$/i),re=col(/^revue$/i),se=col(/^session$/i),an=col(/^ann\u00E9e$/i),au=col(/^auteurs?$/i),vo=col(/^vol\.?$/i),nu=col(/^n\u00B0$/i);
+    if(ci<0&&(ti<0||or<0&&re<0))return;
     [].slice.call(tb.querySelectorAll('tbody tr')).forEach(function(tr){
       if(rng&&!rng.intersectsNode(tr))return;
       var d=api?api.row(tr).data():null,v=function(i){return i<0?'':d?net(d[i]):api||!tr.cells[i]?'':net(tr.cells[i].textContent)};
-      var c=v(ci)||(or<0?'':v(ti)),o=v(or);if(!c)return;
+      var c=v(ci),o=v(or),x=v(ti);
+      if(!c&&x&&re>=0&&v(re))c=[v(au).split(/\s*;\s*/).filter(Boolean).map(function(a){return auths(a)||a.replace(/^([^,]+),\s*(.+)$/,'$2 $1')}).join(', '),'\u00AB\u00A0'+x+'\u00A0\u00BB',v(re),v(vo)&&'vol. '+v(vo),v(nu)&&'n\u00B0 '+v(nu),v(an)].filter(Boolean).join(', ');
+      if(!c&&x&&o==='IDI')c=['\u00AB\u00A0'+x+'\u00A0\u00BB',v(se)&&'session de '+v(se),v(an)].filter(Boolean).join(', ');
+      if(!c&&o)c=x;
+      if(!c)return;
       if(o&&c.indexOf(o+',')!==0)c=o+', '+c;
       if(!vus[c]){vus[c]=1;out.push(c)}
     });
