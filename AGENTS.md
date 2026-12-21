@@ -23,6 +23,8 @@ Le favori (bookmarklet-loader.html, Loader v4) charge toujours la dernière vers
    `if(code.indexOf('__SNIPREF_V=NN')===-1)throw`. Le header userscript est découpé sur `// ==/UserScript==`.
 
 ## Tests (harnais)
+- **Depuis v64 : `node tests/run.js`** (Chromium via Playwright ; cas dans `tests/cas.js`). À lancer avant toute livraison ;
+  ajouter un cas pour chaque référence fausse signalée. Le harnais historique ci-dessous est remplacé.
 - Harnais historique : `/tmp/test_all.js` (sandbox /tmp, **perdu à la fin d'une session — à reconstruire**).
 - Principe : charge `/tmp/ref.js` (copie de snipref.js) dans `vm.runInNewContext` avec un faux DOM
   (`mkEl`/`qsa` : attrs en 4e arg de mkEl, `text` stocké, `getAttribute('class')`, regex `[attr="val"]`
@@ -60,6 +62,11 @@ Le favori (bookmarklet-loader.html, Loader v4) charge toujours la dernière vers
 - v56 : durcissement UI domAuthors (liens suivre/partager, tout-caps isolés). v57 : isName rubriques + mauMeta.
 - v58 : citeTail + nameList + refus pages de recherche. v59 : coinsRefs + linesRef sur lignes brutes.
 - v60 (commit `8492fc7`) : chevrons français + insécables préservés + second rang courbes.
+
+- v64 : `parse` réécrit (`auths`, `tailData`, `parseTail` : année en fin de référence) ; si une sélection datée n'est pas
+  analysable (arrêt, résolution, phrase), le texte est copié tel quel ; `enrichSel` ignore le contexte de page quand la
+  référence relève d'une autre revue ; source et année propres à chaque résultat de liste ; `catalogRef` et `stripAu` réparés.
+  `bookmarklet.html` et `snipref.user.js` non synchronisés en v64.
 
 ## Pièges & fausses pistes (leçons v51→v60)
 1. **`\s` matche U+00A0** : `E()` avec `/\s+/g` écrasait les insécables des chevrons v60.
