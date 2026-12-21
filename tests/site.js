@@ -20,12 +20,14 @@ window.SNIPREF_ESSAI = async function (versions, css, rang) {
       await new Promise(f => setTimeout(f, 300));
       const choix = [...document.querySelectorAll('[title^="SnipRef v"] button')].map(b => b.textContent).filter(t => /^\d+\. /.test(t));
       const avis = document.getElementById('rc-t');
-      res[v.slice(0, 7)] = pris[0] || (choix.length ? choix.slice(0, 8).concat('(' + choix.length + ')') : avis ? avis.innerText : null);
+      res[v.slice(0, 7)] = pris[0] || (choix.length ? choix.slice(0, 6).concat('(' + choix.length + ')') : avis ? avis.innerText : null);
       if (window.__rcKill) window.__rcKill();
       if (avis) avis.remove();
     } catch (e) { res[v.slice(0, 7)] = 'ERREUR ' + e.message; }
   }
   if (ecrire) navigator.clipboard.writeText = ecrire;
   document.execCommand = exec;
-  return JSON.stringify(res, null, 1);
+  const [a, b] = versions.map(v => v.slice(0, 7));
+  if (b && JSON.stringify(res[a]) === JSON.stringify(res[b])) res[b] = 'identique';
+  return res;
 };
