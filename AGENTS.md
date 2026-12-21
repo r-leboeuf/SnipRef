@@ -3,8 +3,8 @@
 ## Produit
 Bookmarklet de copie de références bibliographiques (Safari/Chrome). Utilisateur : chercheur en droit
 international, non technique — il ne colle que du HTML ou des captures ; il n'a **pas** de terminal.
-Le favori (bookmarklet-loader.html, Loader v4) charge toujours la dernière version de `main` :
-**l'utilisateur n'a jamais rien à mettre à jour chez lui**. Répondre toujours **en français**.
+Le favori (bookmarklet-loader.html, Loader v5) charge toujours la dernière version de `main` :
+**l'utilisateur n'a jamais rien à mettre à jour chez lui**, sauf si `loader.js` change ou pour actualiser la copie de secours. Répondre toujours **en français**.
 
 ## Dépôt & livraison
 - Dépôt : `r-leboeuf/SnipRef`, clone dans `/workspace/github__r-leboeuf__SnipRef`.
@@ -23,6 +23,8 @@ Le favori (bookmarklet-loader.html, Loader v4) charge toujours la dernière vers
    `if(code.indexOf('__SNIPREF_V=NN')===-1)throw`. Le header userscript est découpé sur `// ==/UserScript==`.
 
 ## Tests (harnais)
+- **Depuis v64 : `node tests/run.js`** (Chromium via Playwright ; cas dans `tests/cas.js`). À lancer avant toute livraison ;
+  ajouter un cas pour chaque référence fausse signalée. Le harnais historique ci-dessous est remplacé.
 - Harnais historique : `/tmp/test_all.js` (sandbox /tmp, **perdu à la fin d'une session — à reconstruire**).
 - Principe : charge `/tmp/ref.js` (copie de snipref.js) dans `vm.runInNewContext` avec un faux DOM
   (`mkEl`/`qsa` : attrs en 4e arg de mkEl, `text` stocké, `getAttribute('class')`, regex `[attr="val"]`
@@ -60,6 +62,18 @@ Le favori (bookmarklet-loader.html, Loader v4) charge toujours la dernière vers
 - v56 : durcissement UI domAuthors (liens suivre/partager, tout-caps isolés). v57 : isName rubriques + mauMeta.
 - v58 : citeTail + nameList + refus pages de recherche. v59 : coinsRefs + linesRef sur lignes brutes.
 - v60 (commit `8492fc7`) : chevrons français + insécables préservés + second rang courbes.
+
+- v64 : `parse` réécrit (`auths`, `tailData`, `parseTail` : année en fin de référence) ; si une sélection datée n'est pas
+  analysable (arrêt, résolution, phrase), le texte est copié tel quel ; `enrichSel` ignore le contexte de page quand la
+  référence relève d'une autre revue ; source et année propres à chaque résultat de liste ; `catalogRef` et `stripAu` réparés.
+- `decision` convertit les intitulés de Légifrance (CE, CAA, TA, T. confl., Cass., CA, Cons. const.), page de décision, liste de résultats ou sélection.
+- v65 : `docRefs` (en tête de cascade) cite les documents institutionnels selon le site : CIJ, CEDH (HUDOC), EUR-Lex, Conseil
+  constitutionnel, Conseil d'État, Cour de cassation, Légifrance, bibliothèque de l'ONU. L'article dont la page expose titre et
+  auteur prime sur les listes. `splitRefs` sépare les références d'une même note. `mc` ignore la casse (`DC.title`).
+  `tests/site.js` essaie une version sur une page réelle. HUDOC bloque les scripts externes.
+  `bookmarklet.html` et `snipref.user.js` non synchronisés en v64 et v65.
+- Loader v5 : ordre jsDelivr@sha → brut → jsDelivr@main → copie embarquée de `snipref.js` (sites à CSP stricte) → pastille d'erreur ; plus d'`alert`.
+  Après toute modification de `snipref.js` ou `loader.js` : `node outils/loader.js` puis `node tests/loader.js`.
 
 ## Pièges & fausses pistes (leçons v51→v60)
 1. **`\s` matche U+00A0** : `E()` avec `/\s+/g` écrasait les insécables des chevrons v60.

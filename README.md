@@ -8,6 +8,7 @@ Cliquez sur le favori **SnipRef** dans la barre des favoris, sur la page de l'ar
 
 - **Texte sélectionné** → chaque référence trouvée dans la sélection est extraite et mise en forme (prénom nom, titre, source, vol., n°, année, pages). Si plusieurs références sont détectées, un panneau en haut à droite permet de choisir laquelle copier.
 - **Pas de sélection, page d'article** → si la page expose un auteur (métadonnées `citation_author`/`dc.creator`, JSON-LD ou DOM) et un titre, la référence de l'article principal est copiée directement, même si la page contient des listes ou des pieds de page d'articles annexes.
+- **Document institutionnel** → arrêts, lois et résolutions sont cités d'après le site : CIJ, CEDH, EUR-Lex, Conseil constitutionnel, Conseil d'État, Cour de cassation, Légifrance, bibliothèque numérique de l'ONU.
 - **Pas de sélection, page à résultats** → si la page contient plusieurs travaux, un panneau liste chaque œuvre détectée : un clic copie la référence choisie. Le panneau reste ouvert et le message de confirmation (en bas à droite) s'efface quand la souris le quitte, ou après 5 secondes sans survol ; le menu, lui, ne se ferme qu'à la croix ou avec `Échap`. Au défilement, il se replie en bouton persistant 📚 ; cliquer le rouvre, et sortir de la zone avec la souris le masque. La touche `Échap` ferme tout (panneau, bouton, message). Sources de détection, par ordre de priorité : microdonnées `schema.org/ScholarlyArticle` (Persée et autres portails), tableaux de références (bases bibliographiques), champs de formulaire, blocs balisés auteur, listes de résultats (type Amazon), hors zones de navigation, en-têtes et pieds de page.
 - **Pas de sélection, page article** → les métadonnées de la page sont utilisées (balises `citation_*`, Dublin Core, Open Graph, JSON-LD `NewsArticle`), avec repli sur le DOM : classes/id contenant `author`/`auteur`, `rel="author"`, liens `/auteur/`, `/signataires/`, `/membre/`, `h1` pour le titre, classes `date` ou motif `/AAAA/MM/JJ/` de l'URL pour l'année.
 - Une **pastille** en haut à droite confirme : « Référence copiée » (avec la référence en seconde ligne) ou « Pas de référence trouvée ».
@@ -21,7 +22,7 @@ Testé notamment sur Le Monde, Le Figaro et les pages académiques avec métadon
 
 Ouvrez `bookmarklet.html` dans le navigateur et **glissez le bouton** dans la barre des favoris. Le bouton contient le code complet en ligne : aucune dépendance réseau, fonctionne aussi en local.
 
-Si votre navigateur (Safari notamment) tronque ou refuse les favoris longs, utilisez le **loader** (voir `bookmarklet-loader.html`) : un favori d'environ 200 caractères qui charge `snipref.js` depuis ce dépôt via jsDelivr à chaque clic. Le dépôt doit être **public** pour que jsDelivr puisse le servir.
+Si votre navigateur (Safari notamment) tronque ou refuse les favoris longs, utilisez le **loader** (voir `bookmarklet-loader.html`) : un favori qui charge la dernière version de `snipref.js` depuis ce dépôt à chaque clic et qui, si le site bloque ce chargement (HUDOC, par exemple), utilise la copie complète qu'il contient, datée de son installation (environ 80 000 caractères ; essayé dans Chrome, pas dans Safari). Le dépôt doit être **public** pour que jsDelivr puisse le servir.
 
 ### 2. Userscript (option)
 
@@ -33,7 +34,8 @@ Si votre navigateur (Safari notamment) tronque ou refuse les favoris longs, util
 | --- | --- |
 | `snipref.js` | Code exécutable, chargé par le loader (s'exécute immédiatement) |
 | `bookmarklet.html` | Page d'installation avec bouton à glisser (code complet en ligne) |
-| `bookmarklet-loader.html` | Page d'installation avec bouton loader compact |
+| `bookmarklet-loader.html` | Page d'installation du loader (généré : ne pas modifier le bouton à la main) |
+| `loader.js`, `outils/loader.js` | Code du loader et script qui le place, avec une copie de `snipref.js`, dans la page d'installation |
 | `snipref.user.js` | Version userscript |
 
 ## Format de référence généré
