@@ -72,6 +72,7 @@ Le favori (bookmarklet-loader.html, Loader v5) charge toujours la dernière vers
   auteur prime sur les listes. `splitRefs` sépare les références d'une même note. `mc` ignore la casse (`DC.title`).
   `tests/site.js` essaie une version sur une page réelle. HUDOC bloque les scripts externes.
   `bookmarklet.html` et `snipref.user.js` non synchronisés en v64 et v65.
+- Lien du bouton entièrement encodé : WordPress (`wptexturize`) coupait la balise au premier `>` et abîmait la page.
 - Loader v5 : ordre jsDelivr@sha → brut → jsDelivr@main → copie embarquée de `snipref.js` (sites à CSP stricte) → pastille d'erreur ; plus d'`alert`.
   Après toute modification de `snipref.js` ou `loader.js` : `node outils/loader.js` puis `node tests/loader.js`.
 
