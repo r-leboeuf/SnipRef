@@ -66,7 +66,11 @@ Le favori (bookmarklet-loader.html, Loader v4) charge toujours la dernière vers
 - v64 : `parse` réécrit (`auths`, `tailData`, `parseTail` : année en fin de référence) ; si une sélection datée n'est pas
   analysable (arrêt, résolution, phrase), le texte est copié tel quel ; `enrichSel` ignore le contexte de page quand la
   référence relève d'une autre revue ; source et année propres à chaque résultat de liste ; `catalogRef` et `stripAu` réparés.
-  `bookmarklet.html` et `snipref.user.js` non synchronisés en v64.
+- v65 : `docRefs` (en tête de cascade) cite les documents institutionnels selon le site : CIJ, CEDH (HUDOC), EUR-Lex, Conseil
+  constitutionnel, Conseil d'État, Cour de cassation, Légifrance, bibliothèque de l'ONU. L'article dont la page expose titre et
+  auteur prime sur les listes. `splitRefs` sépare les références d'une même note. `mc` ignore la casse (`DC.title`).
+  `tests/site.js` essaie une version sur une page réelle. HUDOC bloque les scripts externes : le loader n'y fonctionne pas.
+  `bookmarklet.html` et `snipref.user.js` non synchronisés en v64 et v65.
 
 ## Pièges & fausses pistes (leçons v51→v60)
 1. **`\s` matche U+00A0** : `E()` avec `/\s+/g` écrasait les insécables des chevrons v60.
