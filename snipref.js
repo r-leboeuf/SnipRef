@@ -186,7 +186,7 @@ function docRefs(rng){
 /* Tableaux de documentsdedroitinternational.fr (wpDataTables) : la colonne « Citation », souvent masquée, fait foi ; sinon colonnes Revue, IDI ou « Organe, Titre ». */
 function tableauDDI(rng){
   var out=[],vus={},jq=window.jQuery;
-  var net=function(x){return x==null?'':E(new DOMParser().parseFromString(String(x),'text/html').body.textContent).replace(/\.$/,function(z,i,x){return /(?:^|[\s.\u00A0])(?:p|vol|s|t|\u00E9d|etc)\.$/.test(x)?z:''})};
+  var brut=function(x){return x==null?'':E(new DOMParser().parseFromString(String(x),'text/html').body.textContent)},net=function(x){return brut(x).replace(/\.$/,function(z,i,x){return /(?:^|[\s.\u00A0])(?:p|vol|s|t|\u00E9d|etc)\.$/.test(x)?z:''})};
   [].slice.call(document.querySelectorAll('table.wpDataTable')).forEach(function(tb){
     var api=null,noms=[],col=function(re){for(var i=0;i<noms.length;i++)if(re.test(noms[i]))return i;return-1};
     try{
@@ -197,9 +197,9 @@ function tableauDDI(rng){
     if(ci<0&&(ti<0||or<0&&re<0))return;
     [].slice.call(tb.querySelectorAll('tbody tr')).forEach(function(tr){
       if(rng&&!rng.intersectsNode(tr))return;
-      var d=api?api.row(tr).data():null,v=function(i){return i<0?'':d?net(d[i]):api||!tr.cells[i]?'':net(tr.cells[i].textContent)};
+      var d=api?api.row(tr).data():null,v=function(i,f){return i<0?'':d?(f||net)(d[i]):api||!tr.cells[i]?'':(f||net)(tr.cells[i].textContent)};
       var c=v(ci),o=v(or),x=v(ti);
-      if(!c&&x&&re>=0&&v(re))c=[v(au).split(/\s*;\s*/).filter(Boolean).map(function(a){return auths(a)||a.replace(/^([^,]+),\s*(.+)$/,'$2 $1')}).join(', '),'\u00AB\u00A0'+x+'\u00A0\u00BB',v(re),v(vo)&&'vol. '+v(vo),v(nu)&&'n\u00B0 '+v(nu),v(an)].filter(Boolean).join(', ');
+      if(!c&&x&&re>=0&&v(re))c=[v(au,brut).split(/\s*;\s*/).filter(Boolean).map(function(a){return a.replace(/^([^,]+),\s*([^,]+)$/,'$2 $1')}).join(', '),'\u00AB\u00A0'+x+'\u00A0\u00BB',v(re),v(vo)&&'vol. '+v(vo),v(nu)&&'n\u00B0 '+v(nu),v(an)].filter(Boolean).join(', ');
       if(!c&&x&&o==='IDI')c=['\u00AB\u00A0'+x+'\u00A0\u00BB',v(se)&&'session de '+v(se),v(an)].filter(Boolean).join(', ');
       if(!c&&o)c=x;
       if(!c)return;
