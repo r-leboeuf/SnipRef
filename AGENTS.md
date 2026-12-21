@@ -3,8 +3,8 @@
 ## Produit
 Bookmarklet de copie de références bibliographiques (Safari/Chrome). Utilisateur : chercheur en droit
 international, non technique — il ne colle que du HTML ou des captures ; il n'a **pas** de terminal.
-Le favori (bookmarklet-loader.html, Loader v4) charge toujours la dernière version de `main` :
-**l'utilisateur n'a jamais rien à mettre à jour chez lui**. Répondre toujours **en français**.
+Le favori (bookmarklet-loader.html, Loader v5) charge toujours la dernière version de `main` :
+**l'utilisateur n'a jamais rien à mettre à jour chez lui**, sauf si `loader.js` change ou pour actualiser la copie de secours. Répondre toujours **en français**.
 
 ## Dépôt & livraison
 - Dépôt : `r-leboeuf/SnipRef`, clone dans `/workspace/github__r-leboeuf__SnipRef`.
@@ -70,8 +70,10 @@ Le favori (bookmarklet-loader.html, Loader v4) charge toujours la dernière vers
 - v65 : `docRefs` (en tête de cascade) cite les documents institutionnels selon le site : CIJ, CEDH (HUDOC), EUR-Lex, Conseil
   constitutionnel, Conseil d'État, Cour de cassation, Légifrance, bibliothèque de l'ONU. L'article dont la page expose titre et
   auteur prime sur les listes. `splitRefs` sépare les références d'une même note. `mc` ignore la casse (`DC.title`).
-  `tests/site.js` essaie une version sur une page réelle. HUDOC bloque les scripts externes : le loader n'y fonctionne pas.
+  `tests/site.js` essaie une version sur une page réelle. HUDOC bloque les scripts externes.
   `bookmarklet.html` et `snipref.user.js` non synchronisés en v64 et v65.
+- Loader v5 : ordre jsDelivr@sha → brut → jsDelivr@main → copie embarquée de `snipref.js` (sites à CSP stricte) → pastille d'erreur ; plus d'`alert`.
+  Après toute modification de `snipref.js` ou `loader.js` : `node outils/loader.js` puis `node tests/loader.js`.
 
 ## Pièges & fausses pistes (leçons v51→v60)
 1. **`\s` matche U+00A0** : `E()` avec `/\s+/g` écrasait les insécables des chevrons v60.

@@ -22,7 +22,7 @@ Testé notamment sur Le Monde, Le Figaro et les pages académiques avec métadon
 
 Ouvrez `bookmarklet.html` dans le navigateur et **glissez le bouton** dans la barre des favoris. Le bouton contient le code complet en ligne : aucune dépendance réseau, fonctionne aussi en local.
 
-Si votre navigateur (Safari notamment) tronque ou refuse les favoris longs, utilisez le **loader** (voir `bookmarklet-loader.html`) : un favori d'environ 200 caractères qui charge `snipref.js` depuis ce dépôt via jsDelivr à chaque clic. Le dépôt doit être **public** pour que jsDelivr puisse le servir.
+Si votre navigateur (Safari notamment) tronque ou refuse les favoris longs, utilisez le **loader** (voir `bookmarklet-loader.html`) : un favori qui charge la dernière version de `snipref.js` depuis ce dépôt à chaque clic et qui, si le site bloque ce chargement (HUDOC, par exemple), utilise la copie complète qu'il contient, datée de son installation (environ 80 000 caractères ; essayé dans Chrome, pas dans Safari). Le dépôt doit être **public** pour que jsDelivr puisse le servir.
 
 ### 2. Userscript (option)
 
@@ -34,7 +34,8 @@ Si votre navigateur (Safari notamment) tronque ou refuse les favoris longs, util
 | --- | --- |
 | `snipref.js` | Code exécutable, chargé par le loader (s'exécute immédiatement) |
 | `bookmarklet.html` | Page d'installation avec bouton à glisser (code complet en ligne) |
-| `bookmarklet-loader.html` | Page d'installation avec bouton loader compact |
+| `bookmarklet-loader.html` | Page d'installation du loader (généré : ne pas modifier le bouton à la main) |
+| `loader.js`, `outils/loader.js` | Code du loader et script qui le place, avec une copie de `snipref.js`, dans la page d'installation |
 | `snipref.user.js` | Version userscript |
 
 ## Format de référence généré
