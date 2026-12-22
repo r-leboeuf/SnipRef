@@ -74,6 +74,11 @@ Le favori (bookmarklet-loader.html, Loader v5) charge toujours la dernière vers
   `bookmarklet.html` et `snipref.user.js` non synchronisés en v64 et v65.
 - Lien du bouton entièrement encodé : WordPress (`wptexturize`) coupait la balise au premier `>` et abîmait la page.
 - v66 : `tableauDDI` lit les tableaux wpDataTables de documentsdedroitinternational.fr (colonne « Citation », même masquée).
+- v67 : `catalogues` (appelé par `docRefs`) lit Google Scholar, Sudoc et BnF (notices et listes), Pedone, theses.fr et les
+  sommaires de Springer et de Taylor & Francis ; `docRefs` couvre aussi le TIDM et la CPI. CPI : la date affichée est celle de
+  l'enregistrement, pas toujours celle de la décision. La vraie date n'est que dans le PDF : piste écartée par Romain,
+  le script doit rester rapide (ne charger aucune autre page ni fichier). Listes : la vedette de Mélanges ou d'actes est
+  donnée « (dir.) » d'après le titre (`coll`). Scholar : la fenêtre « Citer », si elle est ouverte, est lue (`citer`). Page introuvable (titre 404) : aucune référence proposée.
 - Loader v5 : ordre jsDelivr@sha → brut → jsDelivr@main → copie embarquée de `snipref.js` (sites à CSP stricte) → pastille d'erreur ; plus d'`alert`.
   Après toute modification de `snipref.js` ou `loader.js` : `node outils/loader.js` puis `node tests/loader.js`.
 
