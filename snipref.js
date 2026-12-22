@@ -236,7 +236,7 @@ function catalogues(rng,H,T){
     return a.length?a.slice(0,6).join(', '):d.length?d.slice(0,6).join(', ')+' (dir.)':'';
   };
   if(/(^|\.)scholar\.google\./.test(location.hostname))return tous('.gs_ri',function(e){
-    var b=S(e,'.gs_rt'),li=/^\[(?:LIVRE|BOOK|B)\]/i.test(b),ti=b.replace(/^(?:\[[^\]]{1,12}\]\s*)+/,''),p=S(e,'.gs_a').split(/\s+[-\u2013]\s+/);
+    var b=S(e,'.gs_rt'),li=/^\[(?:LIVRE|BOOK|B)\]/i.test(b),ti=b.replace(/^(?:\[[^\]]{1,12}\]\s*)+/,'').replace(/\s*\.{3}$/,''),p=S(e,'.gs_a').split(/\s+[-\u2013]\s+/);
     if(!ti||p.length<2)return null;
     var vu={},coupe=/\u2026|\.{3}/.test(p[0]),au=p[0].replace(/\u2026|\.{3}/g,'').split(/\s*,\s*/).map(function(n){return E(n).replace(/^([A-Z]{1,4})\s+(?=\S)/,function(z,i){return i.split('').join('.')+'. '})}).filter(function(n){return n&&!vu[n]&&(vu[n]=1)}).join(', ')+(coupe?' et al.':'');
     var hote=p.length>2?p[p.length-1]:'',mi=p.length>2?p.slice(1,-1).join(' - '):p[1],y=(mi.match(/(?:^|[\s,])((?:1[4-9]|20)\d{2})$/)||[])[1]||null;
@@ -248,7 +248,7 @@ function catalogues(rng,H,T){
     var L=tous('tr',function(e){
       if(!e.querySelector('td.rec_nr'))return null;
       var a=e.querySelector('td.rec_title a'),im=e.querySelector('.rec_mattype img'),ty=im?im.title:'';if(!a)return null;
-      var dv=a.closest('div'),su=dv&&dv.nextElementSibling,p=(su?E(su.textContent):'').split(/\s+\/\s+/).filter(Boolean),y=p.length?an(p[p.length-1]):null,o=isbd(E(a.textContent));
+      var dv=a.closest('div'),su=dv&&dv.nextElementSibling,p=(su?E(su.textContent):'').split(/\s+\/\s+/).filter(Boolean),y=p.length?(p[p.length-1].match(/(?:1[4-9]|20)\d{2}(?:-(?:1[4-9]|20)\d{2})?(?!\d)/)||[])[0]||null:null,o=isbd(E(a.textContent));
       if(y)p.pop();
       var au='';if(p.length&&(/\(|^[^,]+,\s*[^,]+$/.test(p[0])||(p.length>1&&!/^\d|\u00E9d(?:ition|\.)|\bed(?:ition|\.)|^\[/i.test(p[0]))))au=ved(p.shift());
       var ed=p.length?p[p.length-1]:'';if(/^\d+\S*\s+\u00E9d/i.test(ed))ed='';
@@ -263,7 +263,7 @@ function catalogues(rng,H,T){
     var th=(f.these||'').match(/^(Th\u00E8se[^:]*?)\s*:\s*(.+)$/),pb=(f.publication||'').match(/:\s*([^:]+?),\s*(?:[^,]*?)(?:1[4-9]|20)\d{2}/),y=an(f.publication)||an(f['date(s)']);
     if(th){var tp=th[2].split(/\s+:\s+/);return[livre(au||o.au,o.ti,'th\u00E8se, '+(tp.length>2?tp[tp.length-2]:tp[0]),an(tp[tp.length-1])||y,pages(f.description))]}
     var is=((f.isbn||'').match(/[\dX][\dX-]{8,}/)||[])[0],R=livre(au||o.au,o.ti,pb?pb[1]:'',y,pages(f.description));
-    return R?[R+(is?'. ISBN '+is:'')]:null;
+    return R?[R.replace(/\.$/,'')+(is?'. ISBN '+is:'')]:null;
   }
   if(H('catalogue.bnf.fr')){
     var B=tous('li.notice-item',function(e){
@@ -275,7 +275,7 @@ function catalogues(rng,H,T){
     var bt=(mc(['dc.title'])||[])[0];if(!bt||!/ark:/.test(location.pathname))return null;
     var bo=isbd(bt),ba=signe((mc(['dc.creator'])||[]).concat(mc(['dc.contributor'])||[]).map(function(t){var m=t.match(/^(.*?)\.\s+([A-Z\u00C9][a-z\u00E9]+(?: .*)?)$/);return m?[m[1],m[2]]:[t,'']})),bi=(mc(['rft.isbn'])||[])[0];
     var br=livre(ba||bo.au,bo.ti,((mc(['dc.publisher'])||[])[0]||'').replace(/\s*\([^()]*\)\s*$/,''),an((mc(['dc.date'])||[])[0]),pages((mc(['dc.format'])||[])[0]));
-    return br?[br+(bi?'. ISBN '+bi:'')]:null;
+    return br?[br.replace(/\.$/,'')+(bi?'. ISBN '+bi:'')]:null;
   }
   if(H('pedone.info')&&!rng&&T('.big-book-title')){
     var pm=T('.book-metadata'),pa=T('.big-book-auteur'),pd=/\(dir\.?\)|sous la direction/i.test(pa+T('.big-book-sub'));
