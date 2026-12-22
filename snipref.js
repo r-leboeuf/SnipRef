@@ -222,6 +222,9 @@ function catalogues(rng,H,T){
   var exclu=/directeur de th\u00E8se|pr[\u00E9e]fac|traduct|illustrat|jury|rapporteur|soutenance|postfac|introduction|doctorale|laboratoire|partenaire|\u00E9diteur commercial|imprimeur/i;
   /* S\u00E9pare le titre de la mention de responsabilit\u00E9 (\u00AB Titre / sous la dir. de X ; pr\u00E9face de Y \u00BB). */
   var isbd=function(t){
+    /* Notices anciennes : \u00AB Titre , par X,... \u00BB sans barre oblique. */
+    if(!/\s\/\s/.test(t)){var v=t.match(/^(.{8,}?)\s*[.,]\s+(par [A-Z\u00C9].*|(?:publi\u00E9e?s?\s+)?sous la direction de .*)$/i);if(v&&/\.{3}/.test(v[2]))t=v[1]+' / '+v[2].split(/,?\s*\.{3}/)[0]}
+    t=t.replace(/\s+([,.])(?=\s)/g,'$1');
     var i=t.search(/\s\/\s/),r=i<0?'':E(t.slice(i+3)).split(/\s+;\s+/)[0],o={ti:E((i<0?t:t.slice(0,i)).replace(/\s*\[(?:texte|ressource|document|th\u00E8se|microform)[^\]]*\]/gi,'')).replace(/\s*\.{3}$/,''),au:''};
     var d=r.match(/^\[?(?:ouvrage\s+)?(?:(?:publi\u00E9\s+|\u00E9dit\u00E9\s+)?sous la (?:dir\.|direction)|(?:\u00E9dit\u00E9|dirig\u00E9|coordonn\u00E9) par|(?:edited|ed\.|eds\.) by|textes r\u00E9unis (?:et \S+ )?par)\s*/i),p=d||r.match(/^(?:par|by|door|von)\s+/i);
     var q=E(r.slice(p?p[0].length:0)).replace(/^(?:de |d['\u2019])/,'').replace(/,?\s*\.{3}/g,'').replace(/\]$/,'').split(/\s*,\s*|\s+(?:et|and|&|und)\s+/).filter(Boolean);
