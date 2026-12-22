@@ -216,7 +216,7 @@ function catalogues(rng,H,T){
   var ved=function(t){
     t=E(t.replace(/\s*\([^()]*\)/g,'').replace(/\s*\([^)]*$/,'')).replace(/[\s,]+$/,'');
     var m=t.match(/^([^,]+),\s*([^,]+)$/);
-    return m?E(m[2]+' '+m[1]).replace(/([dl]['\u2019])\s+/g,'$1'):t.split('. ')[0];
+    return m?E(m[2]+' '+m[1]).replace(/([dl]['\u2019])\s+/g,'$1'):t.split(/\.\s+(?=(?:Journ\u00E9e|Colloque|Congr\u00E8s|S\u00E9minaire|Conf\u00E9rence))/)[0].replace(/\.\s+/g,', ');
   };
   var dirige=/directeur de (?:la )?publication|directeur de (?:la )?collection|\u00E9diteur scientifique|coordonnateur|directeur scientifique/i;
   var exclu=/directeur de th\u00E8se|pr[\u00E9e]fac|traduct|illustrat|jury|rapporteur|soutenance|postfac|introduction|doctorale|laboratoire|partenaire|\u00E9diteur commercial|imprimeur/i;
@@ -230,10 +230,12 @@ function catalogues(rng,H,T){
   };
   var livre=function(au,ti,ed,y,p){ed=/^\[?s\.\s?[ln]/i.test(ed||'')?'':E(ed||'').replace(/^\[|\]$|[\s;,:]+$/g,'');return ti?fmt(au,y,ti,ed,null,null,p,null,null,true):null};
   var pages=function(t){var m=String(t||'').match(/\(?(?:[^()]*?[-,]\s*)?(\d{2,4})\s*(?:p\.|pages)/);return m?m[1]:null};
+  /* Auteurs d'une notice : l'auteur prime, puis le directeur, puis la collectivit\u00E9 ; une vedette r\u00E9p\u00E9t\u00E9e r\u00E9unit ses fonctions. */
   var signe=function(l){
-    var a=[],d=[],vu={};
-    l.forEach(function(x){var n=ved(x[0]);if(!n||vu[n])return;vu[n]=1;if(exclu.test(x[1]))return;(dirige.test(x[1])?d:a).push(n)});
-    return a.length?a.slice(0,6).join(', '):d.length?d.slice(0,6).join(', ')+' (dir.)':'';
+    var a=[],d=[],c=[],o=[],f={};
+    l.forEach(function(x){var n=ved(x[0]);if(!n)return;if(!f[n]){f[n]={r:'',p:/,/.test(x[0].replace(/\([^)]*\)?/g,''))};o.push(n)}f[n].r+=' '+(x[1]||'')});
+    o.forEach(function(n){var r=f[n].r,au=/\bauteur\b/i.test(r)&&!/organisme auteur/i.test(r);if(exclu.test(r)&&!au&&!dirige.test(r))return;(!f[n].p?c:dirige.test(r)&&!au?d:a).push(n)});
+    return a.length?a.slice(0,6).join(', '):d.length?d.slice(0,6).join(', ')+' (dir.)':c.slice(0,2).join(', ');
   };
   if(/(^|\.)scholar\.google\./.test(location.hostname))return tous('.gs_ri',function(e){
     var b=S(e,'.gs_rt'),li=/^\[(?:LIVRE|BOOK|B)\]/i.test(b),ti=b.replace(/^(?:\[[^\]]{1,12}\]\s*)+/,'').replace(/\s*\.{3}$/,''),p=S(e,'.gs_a').split(/\s+[-\u2013]\s+/);
@@ -267,8 +269,8 @@ function catalogues(rng,H,T){
   }
   if(H('catalogue.bnf.fr')){
     var B=tous('li.notice-item',function(e){
-      var d=[].slice.call(e.querySelectorAll('.notice-synthese a > div')).map(function(x){return E(x.textContent)}).filter(function(x){return x&&!/^\[/.test(x)});if(!d.length)return null;
-      var o=isbd(d[0]),h=S(e,'.notice-synthese h2'),ed=d.length>1?d[d.length-1]:'';if(/^\d+\S*\s+(?:\u00E9d|ed)/i.test(ed))ed='';
+      var d=[].slice.call(e.querySelectorAll('.notice-synthese a > div')).map(function(x){return E(x.textContent)}).filter(Boolean);while(d.length>1&&/^\[/.test(d[0]))d.shift();if(!d.length)return null;
+      var o=isbd(d[0]),h=S(e,'.notice-synthese h2'),ed=d.length>1?d[d.length-1]:'';if(/^\[?(?:\d+\S*\s+(?:\u00E9d|ed)|(?:nouv\S*|\S+)\s+\u00E9d|reprod|fac-sim)/i.test(ed))ed='';
       return livre(h?ved(h):o.au,o.ti,ed,an(S(e,'.notice-date')));
     });
     if(B||rng)return B;
