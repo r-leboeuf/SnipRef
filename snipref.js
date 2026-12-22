@@ -270,7 +270,7 @@ function catalogues(rng,H,T){
   if(H('catalogue.bnf.fr')){
     var B=tous('li.notice-item',function(e){
       var d=[].slice.call(e.querySelectorAll('.notice-synthese a > div')).map(function(x){return E(x.textContent)}).filter(Boolean);while(d.length>1&&/^\[/.test(d[0]))d.shift();if(!d.length)return null;
-      var o=isbd(d[0]),h=S(e,'.notice-synthese h2'),ed=d.length>1?d[d.length-1]:'';if(/^\[?(?:\d+\S*\s+(?:\u00E9d|ed)|(?:nouv\S*|\S+)\s+\u00E9d|reprod|fac-sim)/i.test(ed))ed='';
+      var o=isbd(d[0]),h=S(e,'.notice-synthese h2'),ed=d.length>1?d[d.length-1]:'';if(/^\[?(?:\d+\S*\s+(?:\u00E9d|ed)|nouv\S*\s+\u00E9d|reprod|fac-sim)/i.test(ed))ed='';
       return livre(h?ved(h):o.au,o.ti,ed,an(S(e,'.notice-date')));
     });
     if(B||rng)return B;
